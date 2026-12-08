@@ -16,5 +16,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test BRUSK
-        run: python -c "print('BRUSK Trading Bot is connected!')"
+      - name: Run BRUSK Bot
+        run: timeout 5m python -u main.py
+        
