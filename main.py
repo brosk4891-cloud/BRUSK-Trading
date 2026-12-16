@@ -8,14 +8,26 @@ BALANCE = 1000.0
 COIN = 0.0
 ENTRY_PRICE = 0.0
 
+
 def get_prices():
-    url = "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=100"
+    url = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1"
+
     req = urllib.request.Request(
         url, headers={"User-Agent": "BRUSK-Trading"}
     )
+
     with urllib.request.urlopen(req, timeout=15) as response:
         data = json.loads(response.read())
-    return [float(candle[4]) for candle in data]
+
+    if data.get("error"):
+        raise RuntimeError(str(data["error"]))
+
+    result = data["result"]
+    pair_key = next(k for k in result if k != "last")
+    candles = result[pair_key]
+
+    return [float(candle[4]) for candle in candles[-101:-1]]
+    
 
 def ema(values, period):
     result = values[0]
