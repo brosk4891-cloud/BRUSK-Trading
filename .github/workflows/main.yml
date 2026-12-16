@@ -1,7 +1,10 @@
+
 name: BRUSK Trading Bot
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
 
 jobs:
   test-bot:
@@ -18,4 +21,5 @@ jobs:
 
       - name: Run BRUSK Bot
         run: timeout 5m python -u main.py
+        
         
