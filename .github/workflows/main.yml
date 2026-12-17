@@ -20,6 +20,6 @@ jobs:
           python-version: "3.12"
 
       - name: Run BRUSK Bot
-        run: timeout 5m python -u main.py
+        run: timeout 6h python -u main.py
         
         
